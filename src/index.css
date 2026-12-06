@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0b0b0f;
+  --color-panel: #14141a;
+  --color-panel-2: #1c1c24;
+  --color-line: #2a2a35;
+  --color-muted: #9a9aab;
+  --color-accent: #f5b942;
+  --color-accent-strong: #ffcf66;
+  --color-good: #34d399;
+  --color-bad: #fb7185;
+  --animate-spin-slow: spin 6s linear infinite;
+  --animate-pop: pop 0.35s ease-out;
+  --animate-fade-up: fade-up 0.45s ease-out both;
+
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes fade-up {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgb(245 185 66 / 0.08), transparent 70%),
+    var(--color-ink);
+  background-attachment: fixed;
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Vinyl grooves */
+.vinyl {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 31%, rgb(255 255 255 / 0.04) 31.5%, transparent 32%),
+    repeating-radial-gradient(circle at 50% 50%, #101014 0 2px, #17171d 2px 3px),
+    #111;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.04),
+    0 20px 60px -20px rgb(0 0 0 / 0.8);
+}
+.vinyl-shine {
+  background: conic-gradient(from 30deg, transparent 0 10%, rgb(255 255 255 / 0.07) 15%, transparent 22% 60%, rgb(255 255 255 / 0.05) 65%, transparent 72%);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+}
